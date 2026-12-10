@@ -5,6 +5,7 @@ import ScratchDate from "./ScratchDate";
 import Venue from "./Venue";
 import Timeline from "./Timeline";
 import Countdown from "./Countdown";
+import Footer from "./Footer";
 
 export default function Invitation() {
   return (
@@ -20,6 +21,8 @@ export default function Invitation() {
       <Venue />
 
       <Timeline />
+
+      <Footer />
     </main>
   );
 }
