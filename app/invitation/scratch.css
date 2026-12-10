@@ -1,0 +1,137 @@
+/* Save-the-date scratch card */
+.sd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 12vw, 88px) 16px clamp(56px, 14vw, 96px);
+  background: transparent; /* site-wide paper */
+  text-align: center;
+  overflow: hidden;
+}
+
+.sd-title {
+  font-family: var(--font-lobster), cursive;
+  font-weight: 400;
+  font-size: clamp(34px, 10vw, 56px);
+  line-height: 1.15;
+  color: #991738;
+}
+.sd-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, #c49a48, transparent);
+}
+
+.sd-hint {
+  margin: 12px 0 clamp(14px, 4vw, 26px);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(17px, 4.6vw, 21px);
+  color: #6b3a2a;
+}
+
+.sd-card {
+  position: relative;
+  width: min(86vw, 440px);
+  aspect-ratio: 1087 / 1447;
+  filter: drop-shadow(0 14px 22px #7a183026);
+}
+
+/* The date, under the foil — matches the oval opening of the frame */
+.sd-panel {
+  position: absolute;
+  left: 15.6%;
+  top: 22.2%;
+  width: 68.8%;
+  height: 47.4%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #fffaf2 0%, #fbeede 55%, #f3d9c6 100%);
+  box-shadow: inset 0 0 0 2px #c49a4855, inset 0 0 28px #c49a4840;
+}
+.sd-date { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.sd-hi {
+  font-family: "Noto Serif Devanagari", serif;
+  font-size: clamp(12px, 3.4vw, 17px);
+  color: #a3653a;
+  letter-spacing: .04em;
+  margin-bottom: 4%;
+}
+.sd-day {
+  font-family: var(--font-lobster), cursive;
+  font-size: clamp(64px, 21vw, 112px);
+  color: #991738;
+  text-shadow: 0 2px 0 #f3dfa8;
+}
+.sd-day sup { font-size: .38em; vertical-align: .95em; margin-left: .04em; }
+.sd-month {
+  margin-top: 2%;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(20px, 6vw, 32px);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #6b3a2a;
+}
+
+.sd-foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.sd-card.is-revealed .sd-foil { cursor: default; touch-action: auto; }
+
+/* A gentle glint sweeping across the foil until someone starts scratching */
+.sd-shine {
+  position: absolute;
+  left: 15.6%;
+  top: 22.2%;
+  width: 68.8%;
+  height: 47.4%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sd-shine::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 40%, #fff8e0aa 50%, transparent 60%);
+  transform: translateX(-60%);
+  animation: sd-glint 2.8s ease-in-out infinite;
+}
+.sd-card.is-started .sd-shine { display: none; }
+@keyframes sd-glint {
+  0%, 30% { transform: translateX(-60%); }
+  80%, 100% { transform: translateX(60%); }
+}
+
+.sd-foil:focus-visible { outline: 2px solid #c49a48; outline-offset: 4px; border-radius: 12px; }
+
+/* Party popper confetti */
+.sd-burst { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+.sd-bit {
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  margin: -6px 0 0 -4px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+}
+.sd-bit.round { width: 8px; height: 8px; border-radius: 50%; }
+.sd-bit.strip { width: 4px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-shine::before { animation: none; }
+}

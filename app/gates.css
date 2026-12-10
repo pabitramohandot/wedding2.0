@@ -1,0 +1,168 @@
+/* Temple-doors entrance. Positions are % of the 941 × 1672 source art.
+   Only transform and opacity animate, so the browser can keep it on the GPU. */
+
+.entry {
+  /* Height of the portrait stage: covers phones, full height on wide screens */
+  --stage-h: max(100svh, calc(100vw * 1672 / 941));
+  min-height: 100svh;
+  background: transparent; /* the site-wide paper shows through, inside the arch too */
+}
+@media (min-aspect-ratio: 3 / 4) { .entry { --stage-h: 100svh; } }
+
+/* ---------- The invitation, waiting behind the far arch ---------- */
+.entry-invite {
+  /* Pivot = the far arch's centre on screen, so the page sits in the arch */
+  transform-origin: 49.6% calc(50svh + var(--stage-h) * .053);
+  scale: .217;
+  will-change: scale;
+  transition: scale 2.6s cubic-bezier(.45, 0, .25, 1) .95s;
+}
+.is-open .entry-invite, .is-arriving .entry-invite { scale: 1; }
+.is-done .entry-invite { scale: none; will-change: auto; transition: none; }
+/* Until it arrives, show only its first screen (like a card in the arch) */
+.entry:not(.is-done) .entry-invite { height: 100svh; overflow: hidden; }
+
+/* ---------- Gates overlay ---------- */
+.gates { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+
+.gates-stage {
+  position: absolute; top: 50%; left: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 941 / 1672;
+  height: var(--stage-h);
+  container-type: inline-size;
+  animation: gates-in .7s ease-out both;
+}
+
+/* Wide screens: warm sandstone either side of the portrait art */
+@media (min-aspect-ratio: 3 / 4) {
+  .gates::before, .gates::after {
+    content: ""; position: absolute; z-index: 1; top: 0; bottom: 0;
+    width: calc(50% - var(--stage-h) * 941 / 1672 / 2 + 40px);
+    pointer-events: none;
+    transition: opacity .7s ease 2.85s;
+  }
+  .gates::before { left: 0; background: linear-gradient(90deg, #7a4727, #a3653a calc(100% - 64px), #a3653a00); }
+  .gates::after { right: 0; background: linear-gradient(270deg, #7a4727, #a3653a calc(100% - 64px), #a3653a00); }
+  .is-open .gates::before, .is-open .gates::after,
+  .is-arriving .gates::before, .is-arriving .gates::after { opacity: 0; }
+}
+
+.gates-corridor, .gates-portal, .gates-facade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.gates-corridor, .gates-facade { display: block; object-fit: fill; pointer-events: none; }
+
+/* Corridor (its far arch is cut out): the camera travels toward the arch, then it dissolves */
+.gates-corridor {
+  transform-origin: 49.4% 55.3%;
+  will-change: transform, opacity;
+  transition:
+    transform 2.6s cubic-bezier(.45, 0, .25, 1) .95s,
+    opacity .7s ease 2.85s;
+}
+
+/* Façade + doors move together and pass the camera faster (they are nearer) */
+.gates-portal {
+  transform-origin: 49.8% 57%;
+  will-change: transform;
+  transition: transform 1.6s cubic-bezier(.55, 0, .35, 1) .95s;
+}
+
+/* Doors sit in the façade's transparent doorway, a few px under the stone */
+.gates-doorway {
+  position: absolute;
+  left: 20.94%; top: 28.65%; width: 57.7%; height: 56.7%;
+  perspective: 130cqw;
+}
+.gates-door {
+  position: absolute; top: 0; width: 50%; height: 100%;
+  background: center / 100% 100% no-repeat;
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(.65, 0, .35, 1) .25s;
+}
+.gates-door::after { /* turns darker as it swings away from the light */
+  content: ""; position: absolute; inset: 0; background: #1c0d04; opacity: 0;
+  transition: opacity 1.4s cubic-bezier(.65, 0, .35, 1) .25s;
+}
+.gates-door.left { left: 0; transform-origin: left center; background-image: url("/gates/door-left.webp"); }
+.gates-door.right { right: 0; transform-origin: right center; background-image: url("/gates/door-right.webp"); }
+
+.gates-seam {
+  position: absolute; left: 50%; top: 3%; bottom: 3%; width: 2px;
+  translate: -50% 0;
+  background: linear-gradient(#ffd79a00, #ffcf7a 15%, #ffe2a8 50%, #ffcf7a 85%, #ffd79a00);
+  box-shadow: 0 0 10px 3px #ffb34dcc, 0 0 28px 8px #ff9d2e66;
+  opacity: 0; pointer-events: none;
+}
+
+/* Gold name plaque in the stone panel: just below the lantern, resting on the top of the doors */
+.gates-plaque {
+  position: absolute; left: 50%; top: 22.1%;
+  translate: -50% -50%;
+  width: 51cqw; aspect-ratio: 1100 / 495;
+  display: grid; place-items: center;
+  background: url("/gates/plaque.webp") center / contain no-repeat;
+  filter: drop-shadow(0 .9cqw 1.1cqw #2a120666);
+  transition: opacity .35s ease;
+}
+.gates-names {
+  margin: 0; text-align: center; white-space: nowrap;
+  font-family: var(--font-lobster), cursive;
+  font-weight: 400; font-size: 6.3cqw; line-height: 1.1;
+  color: #7a1830;
+  text-shadow: 0 1px 0 #fff4dc99;
+}
+
+.gates-button {
+  position: absolute; z-index: 2; left: 50%; translate: -50% 0;
+  /* Over the lower steps, always clear of the home-indicator area */
+  bottom: calc(max(3.6svh, 16px) + env(safe-area-inset-bottom, 0px));
+  min-height: 48px; padding: 0 30px;
+  border: 1px solid #d8b066; border-radius: 999px;
+  background: linear-gradient(#6a3c18, #3a1f0b);
+  box-shadow: inset 0 1px 0 #ffe7b833, 0 6px 18px #2a120659;
+  color: #f8e5bb;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600; font-size: clamp(16px, 2.4svh, 21px); letter-spacing: .12em;
+  white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .35s ease, filter .2s ease;
+}
+.gates-button:hover { filter: brightness(1.15); }
+.gates-button:focus-visible { outline: 2px solid #fff3d6; outline-offset: 3px; }
+.gates-button:disabled { cursor: default; }
+
+/* ---------- Opening sequence ----------
+   0.00–0.35  seam glows, names + button fade
+   0.25–1.65  doors swing inward on their outer hinges
+   0.95–2.55  through the doorway: stone arch slides out past the edges
+   0.95–3.55  down the corridor; the invitation grows in the far arch
+   2.85–3.55  corridor dissolves around the full-screen invitation */
+.is-open .gates-seam { animation: gates-seam .9s ease forwards; }
+.is-open .gates-plaque, .is-open .gates-button,
+.is-arriving .gates-plaque, .is-arriving .gates-button { opacity: 0; pointer-events: none; }
+.is-open .gates-door.left, .is-arriving .gates-door.left { transform: rotateY(86deg); }
+.is-open .gates-door.right, .is-arriving .gates-door.right { transform: rotateY(-86deg); }
+.is-open .gates-door::after, .is-arriving .gates-door::after { opacity: .45; }
+.is-open .gates-portal, .is-arriving .gates-portal { transform: scale(3.2); }
+.is-open .gates-corridor, .is-arriving .gates-corridor { transform: scale(4.6); opacity: 0; }
+
+@keyframes gates-seam {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes gates-in { from { opacity: 0; } }
+
+/* Reduced motion: no travel — the gates simply fade away over the invitation */
+@media (prefers-reduced-motion: reduce) {
+  .entry-invite { scale: none; transition: none; }
+  .gates-stage { animation: none; }
+  .gates { transition: opacity .4s ease; }
+  .is-arriving .gates { opacity: 0; }
+  .gates *, .gates::before, .gates::after { transition: none !important; animation: none !important; }
+  .is-arriving .gates-door.left, .is-arriving .gates-door.right,
+  .is-arriving .gates-corridor, .is-arriving .gates-portal { transform: none; }
+}
