@@ -1,0 +1,30 @@
+html { scroll-behavior: smooth; }
+.invite { --maroon: #8f1d3a; --teal: #1a5552; background: transparent; color: #33463f; text-align: center; min-height: 100svh; }
+
+/* Invitation text (the palace scene around it lives in palace.css) */
+.words { position: relative; padding: 40px 24px 16px; }
+.words h2 { font: 400 clamp(26px, 6vw, 34px) "Noto Serif Devanagari", serif; color: var(--maroon); }
+.blessing { margin-top: 20px; font-size: clamp(16px, 4vw, 20px); line-height: 1.65; }
+.words h1 { margin-top: 12px; font-family: var(--font-lobster), cursive; font-weight: 400; font-size: clamp(46px, 11vw, 72px); line-height: 1.15; white-space: normal; color: var(--maroon); }
+.parents { font-size: clamp(15px, 3.8vw, 19px); color: #5c2532; }
+.with { margin-top: 18px; letter-spacing: .25em; }
+
+.car { position: relative; will-change: transform; }
+.car img { display: block; width: 100%; height: auto; }
+/* spinning copies of the two wheels, cut from the same image */
+.wheel {
+  position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%;
+  background: url("/car.webp") no-repeat; background-size: 1111.11% auto;
+  rotate: var(--turn, 0deg);
+}
+.wheel.rear { left: 18.28%; top: 78.67%; background-position: 15.13% 85.34%; }
+.wheel.front { left: 83.72%; top: 79%; background-position: 87.05% 85.8%; }
+
+.soon { padding: 64px 24px; border-bottom: 1px solid #c9a45c66; }
+.soon h2 { color: var(--maroon); font-weight: 400; margin-bottom: 8px; }
+
+@keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

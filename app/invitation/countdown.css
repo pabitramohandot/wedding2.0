@@ -1,0 +1,116 @@
+/* "Counting down to forever" — sits on the site paper between the scratch card
+   and the baraat. Colours and type follow the palace and venue sections. */
+
+.cd {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: clamp(48px, 12vw, 80px) 16px clamp(56px, 14vw, 88px);
+  text-align: center;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.cd-label {
+  font-size: clamp(11px, 3.2vw, 13px); font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+
+.cd-names { margin-top: 10px; font-weight: 400; }
+.cd-names .p-mask > span {
+  font: 400 clamp(40px, 11.5vw, 58px)/1.15 var(--font-lobster), cursive;
+  background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+/* ✦ between short gold rules, like WITH in the palace */
+.cd-with {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 10px 0 8px; color: #c49a48; font-size: 13px; line-height: 1;
+}
+.cd-with::before, .cd-with::after { content: ""; width: 36px; height: 1px; background: #c49a48; }
+
+.cd-when { font-size: clamp(15px, 4.2vw, 18px); color: #5c2532; }
+.cd-when span { margin: 0 .3em; color: #c49a48; }
+
+/* ---------- Tiles: arched like the timeline cards ---------- */
+.cd-tiles {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(7px, 2.4vw, 12px);
+  margin: clamp(24px, 7vw, 34px) 0 clamp(18px, 5vw, 24px);
+}
+.cd-tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding-top: 8%;
+  border: 1px solid #c49a48;
+  border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px;
+  background: linear-gradient(#fffaf2, #fbf0e0);
+  box-shadow: 0 8px 18px #7a183014, inset 0 0 0 3px #fffaf2, inset 0 0 0 4px #c49a4833;
+}
+.cd-num {
+  display: block; overflow: hidden;
+  height: 1.15em;
+  font: 600 clamp(30px, 9.6vw, 46px)/1.15 var(--font-cormorant), Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #6b1027;
+}
+/* a new value rolls up into place */
+.cd-num > span { display: block; animation: cd-roll .55s cubic-bezier(.2, .8, .25, 1) both; }
+.cd-unit {
+  margin-top: 4px;
+  font-size: clamp(10px, 3vw, 12.5px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+/* the seconds tile breathes a soft gold ring */
+.cd-s::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  border: 1px solid #d9b46a; opacity: 0;
+  animation: cd-ring 2s ease-out infinite;
+  pointer-events: none;
+}
+
+.cd-done { margin: 28px 0 22px; font-size: 18px; line-height: 1.5; color: #5c2532; }
+
+/* ---------- Next ceremony ---------- */
+.cd-card {
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(18px, 5vw, 24px) 16px clamp(18px, 5vw, 22px);
+  border: 1px solid #c49a4899;
+  border-radius: 16px;
+  background: linear-gradient(#fffaf2eb, #fbf0e0e0);
+  box-shadow: 0 8px 22px #7a183014, inset 0 0 0 3px #fffaf2, inset 0 0 0 4px #c49a4833;
+}
+.cd-card-label {
+  font-size: clamp(10.5px, 3vw, 12px); font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+.cd-event {
+  margin-top: 6px;
+  font: 600 clamp(26px, 7.4vw, 34px)/1.15 var(--font-cormorant), Georgia, serif;
+  color: #6b1027;
+}
+.cd-time { margin-top: 6px; font-size: clamp(13px, 3.6vw, 15px); letter-spacing: .08em; color: #5c2532; }
+.cd-time span { margin: 0 .3em; color: #c49a48; }
+
+.cd-save {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px; min-height: 44px; padding: 0 22px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(#9c1f3d, #7a1830);
+  box-shadow: 0 6px 16px #7a183040, inset 0 0 0 1px #e9c77a99;
+  font: 600 13px/1 var(--font-outfit), sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  color: #fff3dc;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cd-save svg { width: 18px; height: 18px; color: #f3d07a; }
+.cd-save:hover { transform: translateY(-2px); box-shadow: 0 10px 22px #7a183055, inset 0 0 0 1px #e9c77a; }
+.cd-save:active { transform: translateY(0) scale(.97); }
+.cd-save:focus-visible { outline: 2px solid #c49a48; outline-offset: 3px; }
+
+@keyframes cd-roll { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cd-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.12); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-num > span, .cd-s::after { animation: none; }
+}

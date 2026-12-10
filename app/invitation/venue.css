@@ -1,0 +1,138 @@
+/* "Our wedding venue" — content sits in the open middle of the arch artwork.
+   Sizes use cqw (1% of the artwork's width) so the whole card scales as one piece.
+   Typography and colours follow the palace scene (palace.css). */
+
+.venue { position: relative; }
+
+.v-frame {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 540px);
+  margin: 0 auto;
+  aspect-ratio: 838 / 1877;
+  overflow: hidden; overflow: clip; /* lantern glow must not widen the page */
+}
+
+.v-art { position: absolute; inset: 0; pointer-events: none; }
+.v-bg { display: block; width: 100%; height: 100%; }
+/* On wider screens the artwork stands on the paper, so soften its edges into it */
+@media (min-width: 560px) {
+  .v-frame {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+}
+
+/* ---------- Swinging lanterns (cut from the art; boxes in % of 838 × 1877) ---------- */
+.v-lantern {
+  position: absolute; top: 6.606%; width: 10.62%; height: 17.85%;
+  will-change: transform;
+}
+.v-lantern.left { left: 0; transform-origin: 46% 0.6%; }
+.v-lantern.right { left: 89.38%; transform-origin: 52.8% 0.6%; }
+.v-lantern img { position: relative; display: block; width: 100%; height: 100%; }
+
+.v-glow, .v-flame { position: absolute; top: 59.1%; translate: -50% -50%; }
+.v-lantern.left .v-glow, .v-lantern.left .v-flame { left: 44.9%; }
+.v-lantern.right .v-glow, .v-lantern.right .v-flame { left: 53.9%; }
+
+.v-glow {
+  width: 40cqw; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #ffc95ca6 0%, #ffcf7a55 26%, #ffcf7a00 62%);
+}
+.v-flame {
+  width: 2.2cqw; height: 4cqw;
+  translate: -50% -70%;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse 50% 60% at 50% 70%, #fffdf0 0%, #fff1b8 35%, #ffc44d 65%, #ffb02e00 100%);
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 0 3px #ffcf6a);
+}
+
+/* Rose petals (look shared with the palace: .p-petal in palace.css) */
+.v-petals { position: absolute; inset: 0; z-index: 3; overflow: hidden; perspective: 600px; }
+
+/* ---------- Content ---------- */
+.v-content {
+  position: absolute; z-index: 2; left: 12%; right: 12%; top: 29%; bottom: 23%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+/* Hindi heading with the palace's fine gold rule */
+.v-hindi {
+  --rule: 1;
+  font: 400 7cqw/1.3 "Noto Serif Devanagari", serif;
+  color: #991738;
+}
+.v-hindi::after {
+  content: ""; display: block; width: 72px; height: 1px; margin: 1.6cqw auto 0;
+  background: linear-gradient(90deg, #c49a4800, #c49a48, #c49a4800);
+  transform: scaleX(var(--rule));
+}
+
+.v-label {
+  margin-top: 4cqw;
+  font-size: 3.2cqw; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+
+.v-name { margin-top: 2cqw; font-weight: 400; }
+.v-name .p-mask > span {
+  font: 400 12cqw/1.1 var(--font-lobster), cursive;
+  /* the palace names' antique-gold sweep */
+  background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.v-sub { margin-top: 1.2cqw; font-size: 4.6cqw; line-height: 1.4; color: #5c2532; }
+
+/* ✦ between short gold rules, like WITH in the palace */
+.v-with {
+  display: flex; align-items: center; justify-content: center; gap: 3cqw;
+  margin: 4.5cqw 0; color: #c49a48; font-size: 3.6cqw; line-height: 1;
+}
+.v-with::before, .v-with::after { content: ""; width: 9cqw; height: 1px; background: #c49a48; }
+
+.v-card {
+  position: relative;
+  width: 100%;
+  padding: 7.5cqw 4cqw 5cqw;
+  border: 1px solid #c49a4899;
+  border-radius: 4.5cqw;
+  background: linear-gradient(#fffaf2eb, #fbf0e0e0);
+  box-shadow: 0 8px 22px #7a183018, inset 0 0 0 3px #fffaf2, inset 0 0 0 4px #c49a4840;
+}
+/* The pin sits on the card's top edge like a seal */
+.v-pin {
+  position: absolute; top: 0; left: 50%; translate: -50% -50%;
+  width: 9cqw; height: 9cqw; padding: 1.6cqw;
+  border-radius: 50%; background: #fff8ef; color: #991738;
+  box-shadow: 0 0 0 1px #c49a4899, 0 4px 10px #7a183026;
+}
+.v-card address {
+  display: flex; flex-direction: column;
+  font-style: normal; font-size: 4.2cqw; line-height: 1.6; color: #33463f;
+}
+
+.v-map {
+  display: inline-flex; align-items: center; gap: 2cqw;
+  margin-top: 5.5cqw;
+  min-height: 44px;
+  padding: 3cqw 6.5cqw;
+  border-radius: 999px;
+  background: linear-gradient(#9c1f3d, #7a1830);
+  box-shadow: 0 6px 16px #7a183040, inset 0 0 0 1px #e9c77a99;
+  font-size: 3.5cqw; font-weight: 600; line-height: 1;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: #fff3dc; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.v-map svg { width: 4.6cqw; height: 4.6cqw; color: #f3d07a; }
+.v-map:hover { transform: translateY(-2px); box-shadow: 0 10px 22px #7a183055, inset 0 0 0 1px #e9c77a; }
+.v-map:focus-visible { outline: 2px solid #c49a48; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-petals { display: none; }
+}

@@ -1,0 +1,68 @@
+.baraat { height: 320svh; }
+.stage {
+  --p: 0;
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  container-type: size; background: #c9674a; color: #fff3d6; text-align: left;
+}
+
+/* the artwork is wider than the screen, so it can pan as you scroll */
+.backdrop {
+  position: absolute; left: 0; max-width: none; top: calc((100cqh - max(100cqh, 74.67cqw)) * 0.4);
+  width: max(150cqh, 112cqw); height: max(100cqh, 74.67cqw); object-fit: cover;
+  translate: calc((100cqw - 100%) * (0.22 + 0.7 * var(--p))) 0;
+}
+.shade { position: absolute; inset: 0; background: linear-gradient(#5a22304d, transparent 45%, transparent 75%, #4a1a1055); }
+
+.title, .welcome { position: absolute; z-index: 2; text-shadow: 0 2px 12px #4a1a2899; }
+.title { top: 9cqh; left: 7cqw; opacity: calc((0.78 - var(--p)) * 6); translate: 0 calc(var(--p) * -3cqh); }
+.title p { font-weight: 700; letter-spacing: .06em; font-size: clamp(13px, 2.4cqh, 18px); }
+.title h2 { margin-top: 1.5cqh; font: 600 min(10cqw, 10cqh)/1.15 var(--font-outfit), sans-serif; }
+.welcome { top: 24cqh; left: 0; right: 0; text-align: center; opacity: calc((var(--p) - 0.74) * 6); translate: 0 calc((1 - var(--p)) * 8cqh); }
+.welcome h3 { font: 400 min(15cqw, 13cqh)/1.4 "Noto Serif Devanagari", serif; }
+.welcome p { font-size: clamp(18px, 3.5cqh, 30px); }
+
+.drummers {
+  position: absolute; bottom: 27cqh; left: 0; display: flex; align-items: flex-end;
+  --w: min(18cqw, 17cqh);
+  translate: calc(3cqw + var(--p) * (97cqw - 1.7 * var(--w))) 0;
+}
+.dancer { width: var(--w); transform-origin: 50% 100%; animation: dance 1.8s ease-in-out infinite; }
+.dancer img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 3px #5a1a0a55); }
+
+.stage .car {
+  position: absolute; z-index: 1; bottom: 9cqh; left: 0; width: min(80cqw, 84cqh); animation: none;
+  translate: calc(-2cqw + var(--p) * 125cqw) 0; filter: drop-shadow(0 10px 6px #5a1a0a55);
+}
+.stage .wheel { rotate: calc(var(--p) * 1080deg); }
+
+/* hanging lamps on the right */
+.lamps { position: absolute; z-index: 2; top: 0; right: 4cqw; display: flex; gap: min(7cqw, 60px); }
+.lamps i { position: relative; width: 1.5px; height: 15cqh; background: #fbe3a8; transform-origin: top; animation: sway 3.5s ease-in-out infinite alternate; }
+.lamps i:nth-child(2) { height: 7cqh; animation-delay: -1s; }
+.lamps i:nth-child(3) { height: 3cqh; animation-delay: -2.2s; }
+.lamps i::before {
+  content: ""; position: absolute; z-index: 1; top: 100%; left: -11px; width: 24px; height: 38px; border-radius: 45%;
+  background: radial-gradient(#fffbe0, #ffd36a 55%, #d8892a); border-block: 5px solid #8a5a1c;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+.lamps i::after { content: ""; position: absolute; top: calc(100% + 38px); left: -1px; width: 4px; height: 16px; background: #e8a83a; border-radius: 0 0 4px 4px; }
+
+.shower i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 80% 0 70% 50%; background: #ffb0bd; opacity: .8; animation: shower linear infinite; }
+.shower i:nth-child(3n) { background: #ffb43c; }
+.shower i:nth-child(4n) { background: #fff6e4; }
+
+.hint { position: absolute; z-index: 2; left: 8cqw; bottom: 3cqh; text-shadow: 0 1px 6px #4a1a10; opacity: calc((0.95 - var(--p)) * 10); }
+.hint span { display: inline-block; animation: nudge 1.2s ease-in-out infinite alternate; }
+
+/* two soft steps per loop: a small lift with a slight lean to each side */
+@keyframes dance { 0%, 50%, 100% { translate: 0 0; } 25%, 75% { translate: 0 -3%; } 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+@keyframes glow { from { box-shadow: 0 0 14px 4px #ffd27a77; } to { box-shadow: 0 0 34px 12px #ffd27acc; } }
+@keyframes shower { to { transform: translate(-50px, 100cqh) rotate(500deg); } }
+@keyframes nudge { to { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dancer, .lamps i, .lamps i::before, .hint span { animation: none; }
+  .shower { display: none; }
+}
+/* wide screens: drummers dance ahead of the car so neither hides the other */
+@media (orientation: landscape) { .drummers { bottom: 13cqh; translate: calc(44cqw + var(--p) * (53cqw - 1.7 * var(--w))) 0; } }

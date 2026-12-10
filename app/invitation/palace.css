@@ -1,0 +1,187 @@
+/* Royal palace invitation scene — mobile first.
+   Arch art is 1008 × 1516; its opening runs from ~22% (scallop tip) to ~93% (steps)
+   of its height and spans ~55–60% of its width. */
+
+.palace {
+  --arch-w: 132vw;
+  --arch-top: 22px;
+  --arch-h: calc(var(--arch-w) * 1516 / 1008);
+  --text-w: calc(var(--arch-w) * .5);
+  --couple-w: min(66vw, 360px);
+  --floor-w: 160vw;
+  --floor-h: calc(var(--floor-w) * 138 / 1002);
+  position: relative; isolation: isolate;
+  overflow: hidden; overflow: clip;
+  background: transparent; /* site-wide paper */
+  border-bottom: 3px double #c49a48;
+}
+
+/* Hidden until the entrance runs (only when scripts can run it) */
+@media (scripting: enabled) {
+  .palace:not(.is-live) [data-enter] { opacity: 0; }
+}
+
+.p-par { position: absolute; pointer-events: none; }
+.p-ent > img, .p-ent { display: block; width: 100%; height: auto; }
+
+/* ---------- Back layers ---------- */
+.p-bg { inset: 0; z-index: 0; display: none; } /* the old ivory wash; the site paper replaces it */
+.p-bg .p-ent { height: 100%; }
+.p-bg img { width: 100%; height: 100%; object-fit: cover; }
+
+.p-glow { left: 0; right: 0; top: 0; height: calc(var(--arch-top) + var(--arch-h)); z-index: 1; }
+.p-glow .p-ent, .p-glow span { display: block; height: 100%; }
+.p-glow span {
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 45%, #ffe2a65e, #ffe2a600 70%),
+    radial-gradient(ellipse 90% 28% at 50% 0%, #ffcf7a3d, #ffcf7a00 70%);
+}
+
+.p-arch { top: var(--arch-top); left: 50%; width: var(--arch-w); margin-left: calc(var(--arch-w) / -2); z-index: 2; }
+.p-arch img {
+  -webkit-mask-image: linear-gradient(#000 90%, transparent 100%);
+  mask-image: linear-gradient(#000 90%, transparent 100%);
+}
+
+/* Phones: chandeliers tucked into the top corners, greenery spilling down the right;
+   the bulbs only join on wider screens, where they can hang clear of the crown */
+.p-green { top: -6px; right: -18vw; width: 60vw; z-index: 3; }
+.p-bulbs { display: none; top: 0; left: 0; right: 0; z-index: 4; }
+.p-chand { top: -10px; width: 25vw; z-index: 5; }
+.p-chand.l { left: -5vw; }
+.p-chand.r { right: -5vw; }
+
+/* ---------- Rose petals: a screen-sized layer, falling from the top ---------- */
+.p-petals { position: fixed; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+.p-petal { position: absolute; top: 0; left: 0; width: 22px; height: 24px; perspective: 300px; opacity: 0; }
+.p-petal b {
+  display: block; width: 100%; height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b3122f'/%3E%3Cstop offset='1' stop-color='%23e0485f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 43C9 36 1.5 25 3 14 4.5 5 12 .5 20 6 28 .5 35.5 5 37 14 38.5 25 31 36 20 43Z' fill='url(%23g)'/%3E%3Cpath d='M20 40C19 29 19 19 20 9' stroke='%23fff' stroke-opacity='.28' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #7a1a2a33);
+}
+.p-petal:nth-child(3n + 2) b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d63d5c'/%3E%3Cstop offset='1' stop-color='%23f59ab0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 43C9 36 1.5 25 3 14 4.5 5 12 .5 20 6 28 .5 35.5 5 37 14 38.5 25 31 36 20 43Z' fill='url(%23g)'/%3E%3Cpath d='M20 40C19 29 19 19 20 9' stroke='%23fff' stroke-opacity='.28' stroke-width='1.2' fill='none'/%3E%3C/svg%3E"); }
+.p-petal:nth-child(3n) b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f08aa0'/%3E%3Cstop offset='1' stop-color='%23fcd3dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 43C9 36 1.5 25 3 14 4.5 5 12 .5 20 6 28 .5 35.5 5 37 14 38.5 25 31 36 20 43Z' fill='url(%23g)'/%3E%3Cpath d='M20 40C19 29 19 19 20 9' stroke='%23fff' stroke-opacity='.28' stroke-width='1.2' fill='none'/%3E%3C/svg%3E"); }
+
+/* ---------- Invitation text, inside the arch ---------- */
+.palace .words {
+  z-index: 9;
+  width: var(--text-w); max-width: calc(100vw - 40px);
+  margin: 0 auto;
+  padding: calc(var(--arch-top) + var(--arch-h) * .27) 0 0;
+  /* One rhythm for the gaps between groups; small gaps inside a group */
+  --gap: clamp(16px, 5vw, 28px);
+  --tight: clamp(4px, 1.2vw, 8px);
+}
+.palace .words h2 { font-size: clamp(22px, 6vw, 32px); line-height: 1.3; color: #991738; }
+/* Fine gold rule under the heading */
+.palace .words h2::after {
+  content: ""; display: block; width: 72px; height: 1px; margin: var(--tight) auto 0;
+  background: linear-gradient(90deg, #c49a4800, #c49a48, #c49a4800);
+}
+.palace .blessing { margin-top: calc(var(--gap) * .8); font-size: clamp(14px, 3.8vw, 19px); line-height: 1.6; text-wrap: balance; }
+/* Phones: one balanced paragraph; wider screens: the two original lines */
+.p-line { display: inline; }
+.palace .words h1 { margin-top: var(--gap); font-size: clamp(38px, 10.5vw, 64px); line-height: 1.1; color: #991738; }
+.palace .parents { margin-top: var(--tight); font-size: clamp(13px, 3.4vw, 17px); line-height: 1.5; color: #5c2532; }
+/* WITH sits between short gold rules, with the same gap above and below */
+.palace .with {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-top: var(--gap); color: #8a6a2f; font-size: clamp(13px, 3.4vw, 16px); letter-spacing: .3em;
+}
+.palace .with::before, .palace .with::after {
+  content: ""; width: 34px; height: 1px; background: #c49a48;
+}
+.palace .with + h1 { margin-top: calc(var(--gap) * .6); }
+
+/* Masked text reveal (padding keeps Lobster's swashes inside the mask) */
+.p-mask {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding: .1em .14em .24em; margin: -.1em -.14em -.24em;
+}
+.p-mask > span { display: inline-block; }
+/* Names carry a faint antique-gold highlight that sweeps across once */
+.p-name .p-mask > span {
+  background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+
+/* ---------- Ground: floor, pillars, couple, plants, lanterns ---------- */
+.p-ground {
+  position: relative; z-index: 8;
+  height: calc(var(--couple-w) * 1100 / 852 + var(--floor-h) * .45 + 12px);
+  margin-top: clamp(36px, 11vw, 64px); /* clear breathing room above the couple */
+}
+.p-floor { bottom: 0; left: 50%; width: var(--floor-w); margin-left: calc(var(--floor-w) / -2); }
+.p-floor img {
+  -webkit-mask-image: linear-gradient(transparent, #000 40%);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+
+.p-couple { bottom: calc(var(--floor-h) * .45); left: 50%; width: var(--couple-w); margin-left: calc(var(--couple-w) / -2); z-index: 2; }
+.p-couple .p-ent { position: relative; }
+.p-shadow {
+  position: absolute; left: 12%; right: 12%; bottom: -3%; height: 8%;
+  background: radial-gradient(ellipse at center, #3a1d0d59, #3a1d0d00 70%);
+}
+.p-couple img { position: relative; }
+
+.p-pillar { bottom: calc(var(--floor-h) * .5); width: 16vw; z-index: 1; }
+.p-pillar.l { left: -4vw; }
+.p-pillar.r { right: -4vw; }
+.p-pillar.r img, .p-lantern.r img { transform: scaleX(-1); }
+
+.p-plant { bottom: calc(var(--floor-h) * .3); width: 38vw; z-index: 3; }
+.p-plant.l { left: -10vw; }
+.p-plant.r { right: -10vw; }
+
+.p-lantern { bottom: calc(var(--floor-h) * .18); width: 19vw; z-index: 4; }
+.p-lantern.l { left: 2vw; }
+.p-lantern.r { right: 2vw; }
+.p-lantern .p-ent { position: relative; }
+/* Warm candle glow over each lantern window (flickers via GSAP) */
+.p-flame {
+  position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(circle, #fff1c2d9, #ffc65c70 35%, #ffc65c00 70%);
+}
+.p-flame.a { left: 12%; top: 50%; width: 42%; aspect-ratio: 1; }
+.p-flame.b { left: 58%; top: 62%; width: 32%; aspect-ratio: 1; }
+.p-lantern.r .p-flame.a { left: auto; right: 12%; }
+.p-lantern.r .p-flame.b { left: auto; right: 58%; }
+
+/* ---------- Desktop: wider composition, more depth ---------- */
+@media (min-width: 768px) {
+  .palace {
+    --arch-w: min(700px, 64vw);
+    --arch-top: 16px;
+    --text-w: calc(var(--arch-w) * .54);
+    --couple-w: 340px;
+    --floor-w: max(110vw, 1100px);
+  }
+  .p-bulbs { display: block; }
+  .p-line { display: block; }
+  .p-bulbs img {
+    /* keep the bulbs clear of the text in the middle */
+    -webkit-mask-image: linear-gradient(90deg, #000 28%, transparent 36%, transparent 64%, #000 72%);
+    mask-image: linear-gradient(90deg, #000 28%, transparent 36%, transparent 64%, #000 72%);
+  }
+  .p-chand { width: 230px; top: -16px; }
+  .p-chand.l { left: calc(50% - var(--arch-w) / 2 - 215px); }
+  .p-chand.r { right: calc(50% - var(--arch-w) / 2 - 215px); }
+  .p-green { width: 560px; right: calc(50% - var(--arch-w) / 2 - 320px); }
+
+  .p-pillar { width: 120px; }
+  .p-pillar.l { left: calc(50% - var(--arch-w) / 2 - 150px); }
+  .p-pillar.r { right: calc(50% - var(--arch-w) / 2 - 150px); }
+  .p-plant { width: 250px; }
+  .p-plant.l { left: calc(50% - 480px); }
+  .p-plant.r { right: calc(50% - 480px); }
+  .p-lantern { width: 130px; }
+  .p-lantern.l { left: calc(50% - 310px); }
+  .p-lantern.r { right: calc(50% - 310px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-petals { display: none; }
+}

@@ -1,0 +1,114 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-outfit), sans-serif; }
+
+/* Site-wide handmade-paper backdrop, pinned to the screen (a fixed layer, since
+   background-attachment: fixed doesn't work on iPhones). Sections leave their
+   backgrounds clear so it shows through. */
+html { background: #f6ead8; }
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+}
+body::before { inset: 0; background: #f6ead8 url("/paper.webp") center / cover no-repeat; }
+/* The two lotus sprigs from the paper's lower corners */
+body::after {
+  left: 0; right: 0; bottom: 0;
+  height: clamp(86px, 24vw, 150px);
+  background:
+    url("/lotus-left.webp") left max(4px, 1vw) bottom 4px / auto 100% no-repeat,
+    url("/lotus-right.webp") right max(4px, 1vw) bottom 4px / auto 100% no-repeat;
+  opacity: .9;
+}
+button { font-family: inherit; }
+
+.scene {
+  position: relative;
+  min-height: 100svh; display: grid; place-items: center; padding: 16px;
+  background: #062f36 url("/bg.webp") center / cover;
+  perspective: 1200px; overflow: hidden;
+}
+
+.card {
+  --gold: #c9a45c;
+  position: relative; z-index: 1; container-type: inline-size;
+  width: min(600px, 92vw, 70svh); aspect-ratio: 4 / 5;
+  text-align: center; color: #f3e6c4; rotate: -1deg;
+  perspective: 1600px;
+}
+.inside {
+  position: absolute; inset: 0; background: #faf4e8; box-shadow: 0 20px 50px #0008;
+  display: grid; place-items: center; padding: 6%;
+  opacity: 0; transition: opacity .15s;
+}
+.inside p { font-family: "Noto Serif Devanagari", serif; font-size: 6.5cqw; color: #8f1d3a; }
+.opening .inside { opacity: 1; }
+.door {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(90deg, #184a47 0 50%, #1d514d 50%, #174744);
+  backface-visibility: hidden;
+  transition: transform 1.3s cubic-bezier(.6, 0, .3, 1) .35s;
+}
+.door.left { clip-path: inset(-5% 49% -5% -5%); transform-origin: left center; }
+.door.right { clip-path: inset(-5% -5% -5% calc(50% - 1px)); transform-origin: right center; }
+.door::before, .door::after {
+  content: ""; position: absolute; inset: 2.5%; border: 1px solid var(--gold); pointer-events: none;
+}
+.door::after { inset: 3.8%; border-width: 2px; }
+.opening .door.left { transform: rotateY(-105deg); }
+.opening .door.right { transform: rotateY(105deg); }
+.thread { transition: opacity .3s; }
+.opening .thread { opacity: 0; pointer-events: none; }
+
+.vine { position: absolute; left: 6%; width: 88%; fill: none; stroke: var(--gold); stroke-width: 1.5; opacity: .8; }
+.vine.top { top: 5%; }
+.vine.bottom { bottom: 5%; }
+
+.ganesh { width: 15cqw; height: 20cqw; object-fit: contain; }
+.shloka, .hindi { font-family: "Noto Serif Devanagari", serif; font-size: clamp(13px, 3.4cqw, 20px); color: #fbf3dc; text-shadow: 0 1px 2px #08242288; }
+.shloka { margin-top: 2cqw; }
+.divider { display: flex; align-items: center; gap: 3cqw; margin: 2.8cqw 0; color: var(--gold); font-size: clamp(11px, 2.6cqw, 16px); }
+.divider::before, .divider::after { content: ""; width: 12cqw; height: 1px; background: var(--gold); }
+.label { font-size: clamp(13px, 3.3cqw, 19px); letter-spacing: .04em; color: #fbf3dc; text-shadow: 0 1px 2px #08242288; }
+h1 { font-family: var(--font-lobster), cursive; font-weight: 400; font-size: clamp(24px, 8.8cqw, 54px); line-height: 1.2; white-space: nowrap; }
+h1 small { font-size: .6em; color: var(--gold); }
+
+.thread { position: relative; width: 104%; height: 23cqw; margin-top: 2.5cqw; display: grid; place-items: center; }
+.thread::before, .thread::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 1.1cqw;
+  background: repeating-linear-gradient(60deg, #b3261e 0 6px, #e0a93b 6px 9px);
+  rotate: 1.8deg;
+}
+.thread::after { rotate: -1.8deg; }
+
+.seal {
+  position: relative; z-index: 1; width: 23cqw; height: 23cqw; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; overflow: hidden;
+  border: .7cqw solid #a9742f; outline: 1px solid #f3dfa5; outline-offset: -1.7cqw;
+  background: radial-gradient(circle at 35% 30%, #fffdf7, #efe0bc);
+}
+.seal img { width: 106%; height: auto; display: block; pointer-events: none; filter: drop-shadow(0 1px 1px #5a3a1444); }
+.open { margin-top: 2.5cqw; padding: 10px 16px; background: none; border: 0; color: #fbf3dc; font-size: clamp(13px, 3.5cqw, 20px); font-weight: 500; min-height: 44px; cursor: pointer; text-shadow: 0 1px 2px #08242288; }
+.open:focus-visible, .seal:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+
+@media (max-aspect-ratio: 1 / 1) {
+  .scene::before, .scene::after {
+    content: ""; position: absolute; pointer-events: none;
+    background-image: url("/bg.webp"); background-repeat: no-repeat;
+  }
+  .scene::before {
+    top: 0; left: 0; width: 78vw; height: 42svh;
+    background-position: 0% 0%; background-size: auto 210%;
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 18% 15%, #000 38%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 80% at 18% 15%, #000 38%, transparent 78%);
+  }
+  .scene::after {
+    bottom: 0; right: 0; width: 72vw; height: 38svh;
+    background-position: 100% 100%; background-size: auto 210%;
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 85% 85%, #000 36%, transparent 76%);
+    mask-image: radial-gradient(ellipse 85% 80% at 85% 85%, #000 36%, transparent 76%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .door, .thread { transition: none; } }

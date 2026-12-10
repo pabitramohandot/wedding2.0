@@ -1,0 +1,220 @@
+/* "Shubh Karyakram" — the programme as a road trip on the balcony background.
+   The scene is pinned (sticky) for the whole section; Timeline.js slides the track.
+   cqw = 1% of the scene's width; --u is the same, shrunk on short screens so the
+   cards still fit between the heading and the car. Type and colours follow venue.css. */
+
+.tl { position: relative; height: 900svh; }
+
+.tl-stage {
+  --u: min(1cqw, .6cqh);
+  /* the road runs just above the painted mountains */
+  --road: min(58cqw, 36cqh);
+  --car-h: 15.33cqw;
+  position: sticky; top: 0;
+  width: min(100%, 560px); height: 100svh; margin: 0 auto;
+  container-type: size;
+  overflow: hidden; overflow: clip;
+  /* the art is fitted to the width and stands on the bottom edge (it never moves) */
+  background: #eee2cb url("/timeline/bg.webp") center bottom / 100% auto no-repeat;
+  font-family: var(--font-outfit), sans-serif;
+  text-align: center;
+}
+@media (min-width: 560px) {
+  .tl-stage {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+}
+
+/* ---------- Heading ---------- */
+.tl-head { position: absolute; z-index: 3; top: max(3.5cqh, 18px); left: 0; right: 0; }
+.tl-hindi {
+  --rule: 1;
+  font: 400 calc(7 * var(--u))/1.3 "Noto Serif Devanagari", serif;
+  color: #991738;
+}
+.tl-hindi::after {
+  content: ""; display: block; width: 72px; height: 1px; margin: calc(1.4 * var(--u)) auto 0;
+  background: linear-gradient(90deg, #c49a4800, #c49a48, #c49a4800);
+  transform: scaleX(var(--rule));
+}
+.tl-label {
+  margin-top: calc(2.6 * var(--u));
+  font-size: max(11px, calc(3.2 * var(--u))); font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+
+/* intro in the open sky between the heading and the car */
+.tl-intro {
+  position: absolute; z-index: 3; left: 8cqw; right: 8cqw;
+  top: calc(max(3.5cqh, 18px) + 20 * var(--u));
+  bottom: calc(var(--road) + var(--car-h) + 9 * var(--u));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.tl-intro-title { font-weight: 400; }
+.tl-intro-title .p-mask > span {
+  font: 400 calc(9.6 * var(--u))/1.12 var(--font-lobster), cursive;
+  background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.tl-with {
+  display: flex; align-items: center; justify-content: center; gap: 3cqw;
+  margin: calc(3 * var(--u)) 0; color: #c49a48; font-size: calc(3.6 * var(--u)); line-height: 1;
+}
+.tl-with::before, .tl-with::after { content: ""; width: 9cqw; height: 1px; background: #c49a48; }
+.tl-intro-text {
+  max-width: 30em;
+  font-size: max(14px, calc(4.3 * var(--u))); line-height: 1.6; color: #5c2532;
+}
+.tl-hint {
+  margin-top: calc(4.5 * var(--u));
+  font-size: max(12px, calc(3.4 * var(--u))); font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+.tl-hint span { display: inline-block; color: #c49a48; animation: tl-nudge 1.2s ease-in-out infinite alternate; }
+
+/* ---------- Track (slides left) ---------- */
+.tl-track { position: absolute; inset: 0; z-index: 1; will-change: transform; }
+.tl-road {
+  position: absolute; left: 0; width: 640cqw; bottom: var(--road); height: 0;
+  border-top: 2px dashed #c49a48b3;
+}
+.tl-road::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: #c49a4866;
+}
+
+/* day signposts on the roadside */
+.tl-flag { position: absolute; bottom: var(--road); left: calc(var(--x) * 1cqw); }
+.tl-pole {
+  position: absolute; bottom: 0; left: -1px; width: 3px; height: calc(var(--car-h) + 6 * var(--u));
+  border-radius: 2px; background: linear-gradient(#e2c27a, #8a6a2f);
+}
+.tl-pole::before {
+  content: ""; position: absolute; top: -5px; left: -2.5px; width: 8px; height: 8px; border-radius: 50%;
+  background: #d9b46a; box-shadow: 0 0 0 1px #8a6a2f66;
+}
+.tl-pennant {
+  position: absolute; left: 2px; bottom: calc(var(--car-h) + 6 * var(--u) - 10.5 * var(--u));
+  padding: calc(1.6 * var(--u)) calc(6 * var(--u)) calc(1.8 * var(--u)) calc(2.6 * var(--u));
+  white-space: nowrap;
+  font: 400 calc(4.6 * var(--u))/1.1 var(--font-lobster), cursive; color: #fff3dc;
+  background: linear-gradient(#a52344, #7a1830);
+  clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 1px #e9c77a66;
+  transform-origin: 0 50%;
+  animation: tl-wave 2.6s ease-in-out infinite;
+}
+.tl-flag.is-on .tl-pennant { background: linear-gradient(#c79a3e, #9a7022); }
+
+/* stops */
+.tl-stop { position: absolute; bottom: var(--road); left: calc(var(--x) * 1cqw); width: 0; height: 0; }
+.tl-dot {
+  position: absolute; left: 0; bottom: 0; translate: -50% 50%;
+  width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%;
+  background: #fff8ef; box-shadow: 0 0 0 1.5px #c49a48;
+  transition: background-color .4s ease, box-shadow .4s ease;
+}
+.tl-stop.is-on .tl-dot { background: #991738; box-shadow: 0 0 0 1.5px #e9c77a, 0 0 0 5px #c49a4840; }
+.tl-dot::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 1.5px solid #c49a48; opacity: 0;
+}
+.tl-stop.is-on .tl-dot::after { animation: tl-pulse 1.8s ease-out infinite; }
+.tl-stem {
+  position: absolute; left: -.75px; bottom: 0; width: 1.5px;
+  height: calc(var(--car-h) + 4 * var(--u));
+  background: linear-gradient(#c49a48, #c49a4855);
+  transform-origin: 50% 100%;
+}
+
+.tl-card {
+  will-change: transform, opacity;
+  position: absolute; left: 0; translate: -50% 0;
+  bottom: calc(var(--car-h) + 4 * var(--u));
+  width: calc(60 * var(--u));
+  padding: calc(4 * var(--u)) calc(3 * var(--u)) calc(4.2 * var(--u));
+  border: 1px solid #c49a4899;
+  /* a jharokha arch on top */
+  border-radius: calc(30 * var(--u)) calc(30 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) / calc(20 * var(--u)) calc(20 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+  background: linear-gradient(#fffaf2f2, #fbf0e0eb);
+  box-shadow: 0 10px 24px #7a183020, inset 0 0 0 3px #fffaf2, inset 0 0 0 4px #c49a4840;
+}
+.tl-ring {
+  position: absolute; left: 50%; top: calc(17 * var(--u)); translate: -50% -50%;
+  width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: 50%;
+  border: 2px solid #e9c77a; opacity: 0; pointer-events: none;
+}
+.tl-icon {
+  position: relative; display: block; margin: 0 auto;
+  width: calc(30 * var(--u)); height: calc(26 * var(--u)); object-fit: contain;
+}
+.tl-time {
+  margin-top: calc(2 * var(--u));
+  font-size: max(11px, calc(3.4 * var(--u))); font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: #8a6a2f;
+}
+.tl-name { margin-top: calc(.6 * var(--u)); font-weight: 400; }
+.tl-name > span {
+  display: inline-block;
+  font: 400 calc(8.6 * var(--u))/1.15 var(--font-lobster), cursive;
+  background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.tl-name.long > span { font-size: calc(6.6 * var(--u)); }
+.tl-day { margin-top: calc(.8 * var(--u)); font-size: max(12px, calc(3.6 * var(--u))); color: #5c2532; }
+
+/* ---------- The car (stays put; the road moves) ---------- */
+.tl-car {
+  position: absolute; z-index: 2; left: 4cqw; width: 46cqw;
+  bottom: calc(var(--road) - .25cqw);
+}
+.tl-car::before {
+  content: ""; position: absolute; left: 6%; right: 3%; bottom: -1.2cqw; height: 3cqw;
+  border-radius: 50%; background: radial-gradient(closest-side, #5a3a1a40, #5a3a1a00);
+}
+.tl-body { position: relative; display: block; width: 100%; height: auto; }
+/* wheels: boxes in % of the 2172 × 724 artwork */
+.tl-wheel { will-change: transform; position: absolute; width: 14.09%; height: auto; translate: -50% -50%; top: 77.35%; }
+.tl-wheel.rear { left: 22.19%; }
+.tl-wheel.front { left: 83.66%; }
+.tl-garland { position: absolute; left: 21.64%; top: 52.49%; width: 4.6%; height: auto; }
+.tl-lamp {
+  position: absolute; left: 95%; top: 54%; translate: -50% -50%;
+  width: 16cqw; height: 9cqw; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, #fffbe0, #ffe9a0aa 40%, #ffe9a000);
+  pointer-events: none;
+}
+.tl-puffs { position: absolute; left: 2.5%; top: 80%; }
+.tl-puff {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle, #f5ecdcee, #e6d8c0aa 55%, #e6d8c000 72%);
+  opacity: 0; pointer-events: none;
+}
+
+/* ---------- Peacock on the balcony rail (rail top is 31.9cqw above the bottom) ---------- */
+.tl-peacock {
+  position: absolute; z-index: 2; right: 1cqw; width: 34cqw; height: auto;
+  bottom: calc(31.9cqw - 22.8cqw);
+  /* pivot on its feet */
+  transform-origin: 14.7% 52.2%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.tl-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+@keyframes tl-nudge { to { transform: translateY(5px); } }
+@keyframes tl-wave { 0%, 100% { transform: skewY(0) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(.95); } }
+@keyframes tl-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-hint span, .tl-pennant, .tl-stop.is-on .tl-dot::after { animation: none; }
+}
+
+/* short phones: drop the divider so the intro clears the heading */
+@container (max-height: 600px) { .tl-with { display: none; } .tl-intro-text { margin-top: 2.5cqw; } }
