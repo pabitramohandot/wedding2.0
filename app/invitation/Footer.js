@@ -5,8 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./footer.css";
 
 /*
-  Closing note. A gold ring draws itself around the R & H monogram, the names get
-  the antique-gold sweep, and rose petals drift down (same as the venue).
+  Closing note. Emerald-teal & antique-gold theme featuring the RH peacock
+  monogram (/logo.png) inside an animated gold ring, gold-shimmering names,
+  and rose petals drifting down.
 */
 
 const PETALS = 10;
@@ -25,7 +26,7 @@ export default function Footer() {
       tl.from(q(".f-hindi .p-mask > span"), { yPercent: 115, duration: 0.9 })
         .from(q(".f-hindi"), { "--rule": 0, duration: 0.9, ease: "power2.inOut" }, 0.3)
         .fromTo(q(".f-ring-draw"), { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.3)
-        .from(q(".f-mono-text"), { autoAlpha: 0, scale: 0.6, duration: 0.9, ease: "back.out(1.8)" }, 0.9)
+        .from(q(".f-logo"), { autoAlpha: 0, scale: 0.72, duration: 0.9, ease: "back.out(1.7)" }, 0.9)
         .from(q(".f-note"), { autoAlpha: 0, y: 14, duration: 0.8 }, 1.2)
         .from(q(".f-names .p-mask > span"), { yPercent: 115, duration: 1 }, 1.4)
         .fromTo(q(".f-names .p-mask > span"), { backgroundPosition: "100% 0" },
@@ -64,13 +65,19 @@ export default function Footer() {
 
       <h2 lang="hi" className="f-hindi"><span className="p-mask"><span>आपकी प्रतीक्षा रहेगी</span></span></h2>
 
-      <div className="f-mono" aria-hidden="true">
-        <svg className="f-dots" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" /></svg>
-        <svg viewBox="0 0 100 100">
+      <div className="f-mono">
+        <svg className="f-dots" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" /></svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="f-medallion" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#fffdf7" />
+              <stop offset="100%" stopColor="#efe0bc" />
+            </radialGradient>
+          </defs>
           <circle className="f-ring" cx="50" cy="50" r="46" />
           <circle className="f-ring-draw" cx="50" cy="50" r="46" pathLength="300" />
         </svg>
-        <span className="f-mono-text">R<i>&amp;</i>H</span>
+        <img className="f-logo" src="/logo.png" alt="Rakesh and Hansa monogram" width="120" height="80" />
       </div>
 
       <p className="f-note">
