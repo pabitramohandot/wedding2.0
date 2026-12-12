@@ -2,11 +2,12 @@ import localFont from "next/font/local";
 import "@fontsource/noto-serif-devanagari/400.css";
 import "./globals.css";
 
-const lobster = localFont({
-  src: "./fonts/lobster-400.woff2",
-  weight: "400",
-  style: "normal",
-  variable: "--font-lobster",
+const ebGaramond = localFont({
+  src: [
+    { path: "./fonts/eb-garamond.woff2", weight: "400 800", style: "normal" },
+    { path: "./fonts/eb-garamond-italic.woff2", weight: "400 800", style: "italic" },
+  ],
+  variable: "--font-eb-garamond",
 });
 
 const cormorant = localFont({
@@ -33,7 +34,7 @@ export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${lobster.variable} ${outfit.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${ebGaramond.variable} ${outfit.variable} ${cormorant.variable}`}>
       <body>{children}</body>
     </html>
   );

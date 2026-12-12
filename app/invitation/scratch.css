@@ -11,9 +11,9 @@
 }
 
 .sd-title {
-  font-family: var(--font-lobster), cursive;
-  font-weight: 400;
-  font-size: clamp(34px, 10vw, 56px);
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(34px, 9.5vw, 54px);
   line-height: 1.15;
   color: #991738;
 }
@@ -64,7 +64,8 @@
   margin-bottom: 4%;
 }
 .sd-day {
-  font-family: var(--font-lobster), cursive;
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-weight: 600;
   font-size: clamp(64px, 21vw, 112px);
   color: #991738;
   text-shadow: 0 2px 0 #f3dfa8;

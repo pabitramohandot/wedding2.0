@@ -14,7 +14,7 @@ import "./venue.css";
 
 const MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("Swosti Premium Beach Resorts, New Marine Drive Road, Puri, Odisha 752001");
+  encodeURIComponent("Seven Hills Hotel, Sipasarubali, Baliapanda Road, Puri, Odisha 752001");
 
 const PETALS = 14;
 
@@ -101,16 +101,16 @@ export default function Venue() {
     <section className="venue" id="venue" ref={root} aria-labelledby="v-title">
       <div className="v-frame">
         <div className="v-art" aria-hidden="true">
-          <img className="v-bg" src="/venue-bg.webp" alt="" width="838" height="1877" decoding="async" />
+          <img className="v-bg" src="/venue-bg.webp" alt="" width="838" height="1877" loading="lazy" decoding="async" />
           {/* Lanterns hang from their chains and swing; each carries its own candle */}
           <span className="v-lantern left">
             <span className="v-glow" />
-            <img src="/venue-lantern-l.webp" alt="" width="89" height="335" />
+            <img src="/venue-lantern-l.webp" alt="" width="89" height="335" loading="lazy" decoding="async" />
             <span className="v-flame" />
           </span>
           <span className="v-lantern right">
             <span className="v-glow" />
-            <img src="/venue-lantern-r.webp" alt="" width="89" height="335" />
+            <img src="/venue-lantern-r.webp" alt="" width="89" height="335" loading="lazy" decoding="async" />
             <span className="v-flame" />
           </span>
           <span className="v-petals">
@@ -121,8 +121,8 @@ export default function Venue() {
         <div className="v-content">
           <h2 lang="hi" className="v-hindi"><span className="p-mask"><span>विवाह स्थल</span></span></h2>
           <p className="v-label">Our wedding venue</p>
-          <h3 id="v-title" className="v-name"><span className="p-mask"><span>Swosti Premium</span></span></h3>
-          <p className="v-sub">Beach Resorts, Puri</p>
+          <h3 id="v-title" className="v-name"><span className="p-mask"><span>Seven Hills</span></span></h3>
+          <p className="v-sub">Puri, Odisha</p>
           <p className="v-with" aria-hidden="true">✦</p>
 
           <div className="v-card">
@@ -131,8 +131,8 @@ export default function Venue() {
               <circle cx="12" cy="10" r="2.6" fill="#fff8ef" />
             </svg>
             <address>
-              <span>Sipasarubali, Baliapanda,</span>
-              <span>New Marine Drive Road,</span>
+              <span>Plot No. 351, Sipasarubali Mouza,</span>
+              <span>Baliapanda Road, Jagannath Colony,</span>
               <span>Puri, Odisha – 752001</span>
             </address>
           </div>

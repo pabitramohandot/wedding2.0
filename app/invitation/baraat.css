@@ -16,7 +16,7 @@
 .title, .welcome { position: absolute; z-index: 2; text-shadow: 0 2px 12px #4a1a2899; }
 .title { top: 9cqh; left: 7cqw; opacity: calc((0.78 - var(--p)) * 6); translate: 0 calc(var(--p) * -3cqh); }
 .title p { font-weight: 700; letter-spacing: .06em; font-size: clamp(13px, 2.4cqh, 18px); }
-.title h2 { margin-top: 1.5cqh; font: 600 min(10cqw, 10cqh)/1.15 var(--font-outfit), sans-serif; }
+.title h2 { margin-top: 1.5cqh; font: 600 min(10.5cqw, 10.5cqh)/1.15 var(--font-eb-garamond), Georgia, serif; }
 .welcome { top: 24cqh; left: 0; right: 0; text-align: center; opacity: calc((var(--p) - 0.74) * 6); translate: 0 calc((1 - var(--p)) * 8cqh); }
 .welcome h3 { font: 400 min(15cqw, 13cqh)/1.4 "Noto Serif Devanagari", serif; }
 .welcome p { font-size: clamp(18px, 3.5cqh, 30px); }

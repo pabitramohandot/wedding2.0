@@ -27,7 +27,7 @@ export default function Baraat() {
   return (
     <section id="baraat" className="baraat" ref={section}>
       <div className="stage">
-        <img className="backdrop" src="/sundowner.webp" alt="" width="1536" height="1024" />
+        <img className="backdrop" src="/sundowner.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
         <div className="shade" />
 
         <div className="lamps" aria-hidden="true"><i /><i /><i /></div>
@@ -49,13 +49,13 @@ export default function Baraat() {
         <div className="drummers" aria-hidden="true">
           {[1, 2, 1, 2].map((n, i) => (
             <div key={i} className="dancer" style={{ animationDelay: `${-i * 0.45}s` }}>
-              <img src={`/drummer-${n}.webp`} alt="" />
+              <img src={`/drummer-${n}.webp`} alt="" loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
 
         <div className="car">
-          <img src="/car.webp" alt="Decorated wedding car" width="1800" height="600" />
+          <img src="/car.webp" alt="Decorated wedding car" width="1800" height="600" loading="lazy" decoding="async" />
           <span className="wheel rear" />
           <span className="wheel front" />
         </div>

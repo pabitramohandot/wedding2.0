@@ -108,8 +108,8 @@
 }
 .gates-names {
   margin: 0; text-align: center; white-space: nowrap;
-  font-family: var(--font-lobster), cursive;
-  font-weight: 400; font-size: 6.3cqw; line-height: 1.1;
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-weight: 600; font-size: 6cqw; line-height: 1.1;
   color: #7a1830;
   text-shadow: 0 1px 0 #fff4dc99;
 }
@@ -156,8 +156,37 @@
 }
 @keyframes gates-in { from { opacity: 0; } }
 
+/* Floating music mute/unmute control shown after gates open */
+.music-toggle {
+  position: fixed; z-index: 60;
+  right: max(14px, 3vw);
+  bottom: calc(max(14px, 3svh) + env(safe-area-inset-bottom, 0px));
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid #c9a45c;
+  background: #164844e8; color: #f6e3b4;
+  box-shadow: 0 6px 18px #071e1c4d, inset 0 0 0 2px #f3dfa522;
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.music-toggle:hover { background: #1c5a55; transform: scale(1.05); }
+.music-toggle:focus-visible { outline: 2px solid #fff3d6; outline-offset: 3px; }
+.music-toggle svg { width: 20px; height: 20px; display: block; }
+.music-toggle.is-playing::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid #c9a45c88; pointer-events: none;
+  animation: music-pulse 2.2s ease-out infinite;
+}
+
+@keyframes music-pulse {
+  from { transform: scale(1); opacity: .75; }
+  to { transform: scale(1.32); opacity: 0; }
+}
+
 /* Reduced motion: no travel — the gates simply fade away over the invitation */
 @media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing::after { animation: none; }
   .entry-invite { scale: none; transition: none; }
   .gates-stage { animation: none; }
   .gates { transition: opacity .4s ease; }

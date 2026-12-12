@@ -16,7 +16,7 @@ import "./timeline.css";
 */
 
 
-const REACH = 46;   // cqw: just behind the car's bonnet
+const REACH = 56;   // cqw: opens each stop's card just ahead of the car's bonnet
 // The car drives to each stop, waits there while its card is open, then drives on.
 // Scroll is split into drive and wait segments; WAIT is a wait's share relative to a drive.
 const WAIT = 0.75;
@@ -97,8 +97,8 @@ export default function Timeline() {
         setTrack(-t * u);
         const turn = ((t * u) / (Math.PI * d)) * 360;
         setWheels.forEach((set) => set(turn));
-        const show = t < 18;
-        if (show || hintOn) setHint(Math.max(0, 1 - t / 18));
+        const show = t < 52;
+        if (show || hintOn) setHint(t <= 26 ? 1 : Math.max(0, 1 - (t - 26) / 26));
         if (show !== hintOn) { hintOn = show; hint.style.visibility = show ? "" : "hidden"; }
 
         stops.forEach((s) => {
@@ -134,23 +134,31 @@ export default function Timeline() {
 
       // ---- Heading entrance, then the car starts up ----
       const intro = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-      intro.from(q(".tl-hindi .p-mask > span"), { yPercent: 115, duration: 0.9 })
-        .from(q(".tl-hindi"), { "--rule": 0, duration: 0.9, ease: "power2.inOut" }, 0.3)
-        .from(q(".tl-label"), { autoAlpha: 0, y: 12, letterSpacing: "0.55em", duration: 0.9, ease: "power2.out" }, 0.35)
-        .from(q(".tl-intro-title .p-mask > span"), { yPercent: 115, duration: 1 }, 0.5)
+      intro.from(q(".tl-hindi .p-mask > span"), { yPercent: 115, duration: 0.7 })
+        .from(q(".tl-hindi"), { "--rule": 0, duration: 0.7, ease: "power2.inOut" }, 0.15)
+        .from(q(".tl-label"), { autoAlpha: 0, y: 10, duration: 0.65, ease: "power2.out" }, 0.2)
+        .from(q(".tl-intro-title .p-mask > span"), { yPercent: 115, duration: 0.8 }, 0.25)
         .fromTo(q(".tl-intro-title .p-mask > span"), { backgroundPosition: "100% 0" },
-          { backgroundPosition: "0% 0", duration: 1.6, ease: "power1.inOut" }, 1.1)
-        .from(q(".tl-with"), { autoAlpha: 0, scaleX: 0.3, duration: 0.8, ease: "power2.out" }, 0.9)
-        .from(q(".tl-intro-text"), { autoAlpha: 0, y: 14, duration: 0.8 }, 1.0)
-        .from(q(".tl-hint"), { autoAlpha: 0, y: 10, duration: 0.6 }, 1.3)
+          { backgroundPosition: "0% 0", duration: 1.4, ease: "power1.inOut" }, 0.65)
+        .from(q(".tl-with"), { autoAlpha: 0, scaleX: 0.3, duration: 0.6, ease: "power2.out" }, 0.45)
+        .from(q(".tl-intro-text"), { autoAlpha: 0, y: 12, duration: 0.65 }, 0.55)
+        .from(q(".tl-hint"), { autoAlpha: 0, y: 8, duration: 0.5 }, 0.75)
         // engine start: a shudder, the headlamp flashes, a few puffs
-        .fromTo(q(".tl-car"), { x: -1.6 }, { x: 1.6, duration: 0.05, repeat: 9, yoyo: true, ease: "none" }, 1.5)
+        .fromTo(q(".tl-car"), { x: -1.6 }, { x: 1.6, duration: 0.05, repeat: 9, yoyo: true, ease: "none" }, 0.9)
         .set(q(".tl-car"), { x: 0 })
-        .call(() => { puff(1.2); }, null, 1.55)
-        .call(() => { puff(1); }, null, 1.75)
-        .call(() => { puff(0.8); }, null, 1.95)
-        .fromTo(q(".tl-lamp"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.18, repeat: 3, yoyo: true, ease: "power1.inOut" }, 1.6);
-      ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => { el.classList.add("is-live"); intro.play(); } });
+        .call(() => { puff(1.2); }, null, 0.95)
+        .call(() => { puff(1); }, null, 1.15)
+        .call(() => { puff(0.8); }, null, 1.35)
+        .fromTo(q(".tl-lamp"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.18, repeat: 3, yoyo: true, ease: "power1.inOut" }, 1.0);
+      let introDone = false;
+      const playIntro = () => {
+        if (introDone) return;
+        introDone = true;
+        el.classList.add("is-live");
+        intro.play();
+      };
+      ScrollTrigger.create({ trigger: el, start: "top 95%", end: "bottom top", once: true, onEnter: playIntro, onEnterBack: playIntro });
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) playIntro();
 
       // ---- Ambience, only while the section is on screen ----
       const amb = [
@@ -214,14 +222,14 @@ export default function Timeline() {
 
         <div className="tl-car" aria-hidden="true">
           <span className="tl-puffs">{Array.from({ length: PUFFS }, (_, i) => <i key={i} className="tl-puff" />)}</span>
-          <img className="tl-body" src="/timeline/car.webp" alt="" width="1200" height="400" />
-          <img className="tl-wheel rear" src="/timeline/wheel.webp" alt="" width="169" height="169" />
-          <img className="tl-wheel front" src="/timeline/wheel.webp" alt="" width="169" height="169" />
-          <img className="tl-garland" src="/timeline/garland.webp" alt="" width="55" height="72" />
+          <img className="tl-body" src="/timeline/car.webp" alt="" width="1200" height="400" loading="lazy" decoding="async" />
+          <img className="tl-wheel rear" src="/timeline/wheel.webp" alt="" width="169" height="169" loading="lazy" decoding="async" />
+          <img className="tl-wheel front" src="/timeline/wheel.webp" alt="" width="169" height="169" loading="lazy" decoding="async" />
+          <img className="tl-garland" src="/timeline/garland.webp" alt="" width="55" height="72" loading="lazy" decoding="async" />
           <span className="tl-lamp" />
         </div>
 
-        <img className="tl-peacock" src="/timeline/peacock.webp" alt="" width="560" height="786" aria-hidden="true" />
+        <img className="tl-peacock" src="/timeline/peacock.webp" alt="" width="560" height="786" loading="lazy" decoding="async" aria-hidden="true" />
       </div>
 
       {/* The full programme for screen readers (the cards above are decorative motion) */}

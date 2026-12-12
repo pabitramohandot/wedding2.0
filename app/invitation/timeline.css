@@ -3,7 +3,7 @@
    cqw = 1% of the scene's width; --u is the same, shrunk on short screens so the
    cards still fit between the heading and the car. Type and colours follow venue.css. */
 
-.tl { position: relative; height: 900svh; }
+.tl { position: relative; height: 560svh; }
 
 .tl-stage {
   --u: min(1cqw, .6cqh);
@@ -14,8 +14,8 @@
   width: min(100%, 560px); height: 100svh; margin: 0 auto;
   container-type: size;
   overflow: hidden; overflow: clip;
-  /* the art is fitted to the width and stands on the bottom edge (it never moves) */
-  background: #eee2cb url("/timeline/bg.webp") center bottom / 100% auto no-repeat;
+  /* the art is fitted to cover the stage and anchored on the bottom edge (it never moves) */
+  background: #f5ead6 url("/timeline/bg.webp") center bottom / cover no-repeat;
   font-family: var(--font-outfit), sans-serif;
   text-align: center;
 }
@@ -27,33 +27,34 @@
 }
 
 /* ---------- Heading ---------- */
-.tl-head { position: absolute; z-index: 3; top: max(3.5cqh, 18px); left: 0; right: 0; }
+.tl-head { position: absolute; z-index: 3; top: max(5.5cqh, 34px); left: 0; right: 0; padding-inline: 18cqw; }
 .tl-hindi {
   --rule: 1;
-  font: 400 calc(7 * var(--u))/1.3 "Noto Serif Devanagari", serif;
+  font: 400 calc(6.6 * var(--u))/1.3 "Noto Serif Devanagari", serif;
   color: #991738;
 }
 .tl-hindi::after {
-  content: ""; display: block; width: 72px; height: 1px; margin: calc(1.4 * var(--u)) auto 0;
+  content: ""; display: block; width: 72px; height: 1px; margin: calc(1.2 * var(--u)) auto 0;
   background: linear-gradient(90deg, #c49a4800, #c49a48, #c49a4800);
   transform: scaleX(var(--rule));
 }
 .tl-label {
-  margin-top: calc(2.6 * var(--u));
-  font-size: max(11px, calc(3.2 * var(--u))); font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+  margin-top: calc(1.8 * var(--u));
+  font-size: clamp(9.5px, calc(2.5 * var(--u)), 13px); font-weight: 600;
+  letter-spacing: clamp(.1em, .18em, .24em); line-height: 1.35; text-transform: uppercase;
   color: #8a6a2f;
 }
 
 /* intro in the open sky between the heading and the car */
 .tl-intro {
-  position: absolute; z-index: 3; left: 8cqw; right: 8cqw;
-  top: calc(max(3.5cqh, 18px) + 20 * var(--u));
+  position: absolute; z-index: 3; left: 10cqw; right: 10cqw;
+  top: calc(max(5.5cqh, 34px) + 18 * var(--u));
   bottom: calc(var(--road) + var(--car-h) + 9 * var(--u));
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .tl-intro-title { font-weight: 400; }
 .tl-intro-title .p-mask > span {
-  font: 400 calc(9.6 * var(--u))/1.12 var(--font-lobster), cursive;
+  font: 600 calc(9.2 * var(--u))/1.12 var(--font-eb-garamond), Georgia, serif;
   background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
@@ -98,7 +99,7 @@
   position: absolute; left: 2px; bottom: calc(var(--car-h) + 6 * var(--u) - 10.5 * var(--u));
   padding: calc(1.6 * var(--u)) calc(6 * var(--u)) calc(1.8 * var(--u)) calc(2.6 * var(--u));
   white-space: nowrap;
-  font: 400 calc(4.6 * var(--u))/1.1 var(--font-lobster), cursive; color: #fff3dc;
+  font: 600 calc(4.4 * var(--u))/1.1 var(--font-eb-garamond), Georgia, serif; color: #fff3dc;
   background: linear-gradient(#a52344, #7a1830);
   clip-path: polygon(0 0, 100% 0, 86% 50%, 100% 100%, 0 100%);
   box-shadow: inset 0 0 0 1px #e9c77a66;
@@ -157,7 +158,7 @@
 .tl-name { margin-top: calc(.6 * var(--u)); font-weight: 400; }
 .tl-name > span {
   display: inline-block;
-  font: 400 calc(8.6 * var(--u))/1.15 var(--font-lobster), cursive;
+  font: 600 calc(8.2 * var(--u))/1.15 var(--font-eb-garamond), Georgia, serif;
   background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;

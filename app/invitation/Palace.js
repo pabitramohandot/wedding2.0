@@ -194,13 +194,12 @@ export default function Palace() {
   return (
     <section id="top" className="hero palace" ref={root}>
       {/* Back layers */}
-      <Deco className="p-bg" depth={10}><img src="/palace/ivory.webp" alt="" width="1672" height="941" /></Deco>
       <Deco className="p-glow" depth={10}><span /></Deco>
-      <Deco className="p-arch" depth={20}><img src="/palace/arch.webp" alt="" width="1008" height="1516" fetchPriority="high" /></Deco>
-      <Deco className="p-green" depth={35}><img className="p-amb" src="/palace/greenery.webp" alt="" width="1100" height="728" /></Deco>
-      <Deco className="p-bulbs" depth={25}><img className="p-amb" src="/palace/bulbs.webp" alt="" width="1400" height="453" /></Deco>
-      <Deco className="p-chand l" depth={25}><img className="p-amb" src="/palace/chandelier.webp" alt="" width="720" height="785" /></Deco>
-      <Deco className="p-chand r" depth={25}><img className="p-amb" src="/palace/chandelier.webp" alt="" width="720" height="785" /></Deco>
+      <Deco className="p-arch" depth={20}><img src="/palace/arch.webp" alt="" width="1008" height="1516" fetchPriority="high" decoding="async" /></Deco>
+      <Deco className="p-green" depth={35}><img className="p-amb" src="/palace/greenery.webp" alt="" width="1100" height="728" decoding="async" /></Deco>
+      <Deco className="p-bulbs" depth={25}><img className="p-amb" src="/palace/bulbs.webp" alt="" width="1400" height="453" decoding="async" /></Deco>
+      <Deco className="p-chand l" depth={25}><img className="p-amb" src="/palace/chandelier.webp" alt="" width="720" height="785" decoding="async" /></Deco>
+      <Deco className="p-chand r" depth={25}><img className="p-amb" src="/palace/chandelier.webp" alt="" width="720" height="785" decoding="async" /></Deco>
 
       <div className="p-petals" aria-hidden="true">
         {Array.from({ length: PETALS }, (_, i) => <i key={i} className="p-petal"><b /></i>)}
@@ -222,23 +221,23 @@ export default function Palace() {
 
       {/* Ground: the couple on the palace floor between pillars, plants and lanterns */}
       <div className="p-ground">
-        <Deco className="p-floor" depth={0}><img src="/palace/floor.webp" alt="" width="1002" height="138" loading="lazy" /></Deco>
-        <Deco className="p-pillar l" depth={45}><img src="/palace/pillar.webp" alt="" width="271" height="1500" loading="lazy" /></Deco>
-        <Deco className="p-pillar r" depth={45}><img src="/palace/pillar.webp" alt="" width="271" height="1500" loading="lazy" /></Deco>
+        <Deco className="p-floor" depth={0}><img src="/palace/floor.webp" alt="" width="1002" height="138" loading="lazy" decoding="async" /></Deco>
+        <Deco className="p-pillar l" depth={45}><img src="/palace/pillar.webp" alt="" width="271" height="1500" loading="lazy" decoding="async" /></Deco>
+        <Deco className="p-pillar r" depth={45}><img src="/palace/pillar.webp" alt="" width="271" height="1500" loading="lazy" decoding="async" /></Deco>
         <div className="p-par p-couple" data-depth="20">
           <div className="p-ent" data-enter>
             <span className="p-shadow" aria-hidden="true" />
-            <img src="/palace/couple.webp" alt="Illustration of the bride and groom" width="852" height="1100" loading="lazy" />
+            <img src="/palace/couple.webp" alt="Illustration of the bride and groom" width="852" height="1100" loading="lazy" decoding="async" />
           </div>
         </div>
-        <Deco className="p-plant l" depth={60}><img src="/palace/plant-left.webp" alt="" width="560" height="718" loading="lazy" /></Deco>
-        <Deco className="p-plant r" depth={60}><img src="/palace/plant-right.webp" alt="" width="560" height="688" loading="lazy" /></Deco>
+        <Deco className="p-plant l" depth={60}><img src="/palace/plant-left.webp" alt="" width="560" height="718" loading="lazy" decoding="async" /></Deco>
+        <Deco className="p-plant r" depth={60}><img src="/palace/plant-right.webp" alt="" width="560" height="688" loading="lazy" decoding="async" /></Deco>
         <Deco className="p-lantern l" depth={70}>
-          <img src="/palace/lanterns.webp" alt="" width="640" height="928" loading="lazy" />
+          <img src="/palace/lanterns.webp" alt="" width="640" height="928" loading="lazy" decoding="async" />
           <span className="p-flame a" /><span className="p-flame b" />
         </Deco>
         <Deco className="p-lantern r" depth={70}>
-          <img src="/palace/lanterns.webp" alt="" width="640" height="928" loading="lazy" />
+          <img src="/palace/lanterns.webp" alt="" width="640" height="928" loading="lazy" decoding="async" />
           <span className="p-flame a" /><span className="p-flame b" />
         </Deco>
       </div>

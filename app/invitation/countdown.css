@@ -17,7 +17,7 @@
 
 .cd-names { margin-top: 10px; font-weight: 400; }
 .cd-names .p-mask > span {
-  font: 400 clamp(40px, 11.5vw, 58px)/1.15 var(--font-lobster), cursive;
+  font: 600 clamp(38px, 11vw, 56px)/1.15 var(--font-eb-garamond), Georgia, serif;
   background: linear-gradient(100deg, #991738 40%, #d9b46a 50%, #991738 60%) 0% 0 / 300% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;

@@ -77,7 +77,7 @@ export default function Footer() {
           <circle className="f-ring" cx="50" cy="50" r="46" />
           <circle className="f-ring-draw" cx="50" cy="50" r="46" pathLength="300" />
         </svg>
-        <img className="f-logo" src="/logo.png" alt="Rakesh and Hansa monogram" width="120" height="80" />
+        <img className="f-logo" src="/logo.png" alt="Rakesh and Hansa monogram" width="120" height="80" loading="lazy" decoding="async" />
       </div>
 
       <p className="f-note">
@@ -89,7 +89,7 @@ export default function Footer() {
       <p className="f-with">The Choudhury &amp; Agrawal families</p>
 
       <p className="f-when">
-        1 – 2 February 2027 <span aria-hidden="true">✦</span> Swosti Premium, Puri
+        1 – 2 February 2027 <span aria-hidden="true">✦</span> Seven Hills, Puri
       </p>
     </footer>
   );

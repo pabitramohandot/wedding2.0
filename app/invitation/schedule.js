@@ -23,4 +23,4 @@ export const DAYS = [
 
 export const EVENTS = DAYS.flatMap((d) => d.events.map((e) => ({ ...e, day: d.day, short: d.short })));
 
-export const VENUE = "Swosti Premium Beach Resorts, Sipasarubali, Baliapanda, New Marine Drive Road, Puri, Odisha 752001";
+export const VENUE = "Seven Hills, Plot No. 351, Sipasarubali Mouza, Baliapanda Road, Puri, Odisha 752001";
